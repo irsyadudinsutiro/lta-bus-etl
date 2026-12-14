@@ -6,7 +6,7 @@ from config import DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER
 logger = logging.getLogger(__name__)
 
 
-column_map = {
+COLUMN_MAP = {
     "BusStopCode": "bus_stop_code",
     "ServiceNo": "service_no",
     "Operator": "operator",
@@ -37,13 +37,13 @@ def get_engine():
     return create_engine(url=url)
 
 
-def load(df):
+def load(df, engine):
     if df.empty:
         logger.warning("Nothing to add, DataFrame is empty")
         return 0
 
-    bulk = df.rename(columns=column_map)
-    engine = get_engine()
+    bulk = df.rename(columns=COLUMN_MAP)[list(COLUMN_MAP.values())]
+
     try:
         bulk.to_sql("bus_arrival", con=engine, if_exists="append", index=False)
     except Exception as e:
