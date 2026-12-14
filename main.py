@@ -6,7 +6,7 @@ from load import load, get_engine
 
 logger = logging.getLogger(__name__)
 
-StopCodes = ["59149", "59159", "59091"]
+STOPCODES = ["59149", "59159", "59091"]
 
 if __name__ == "__main__":
     logging.basicConfig(
@@ -16,7 +16,7 @@ if __name__ == "__main__":
     logger.info("Pipeline started")
     engine = get_engine()
     ok, failed = 0, []
-    for code in StopCodes:
+    for code in STOPCODES:
         time.sleep(0.5)
         try:
             data = extract(code)
