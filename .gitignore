@@ -1,5 +1,9 @@
 .env
 __pycache__/
 venv/
-*.log
+.venv-airflow/
+airflow_home/
 .pytest_cache/
+data/
+old_dags/
+*.log
