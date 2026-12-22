@@ -1,0 +1,12 @@
+.env
+.DS_Store
+venv/
+.venv-airflow/
+airflow_home/
+__pycache__/
+.pytest_cache/
+data/
+old_dags/
+.git/
+*.log
+.env.docker

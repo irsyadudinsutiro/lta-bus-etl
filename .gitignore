@@ -7,3 +7,4 @@ airflow_home/
 data/
 old_dags/
 *.log
+.env.docker

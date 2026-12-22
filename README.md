@@ -148,6 +148,31 @@ python -m pytest -v
 - If one CSV fails to load, the remaining stops in that run are not loaded.
 - Single table, no raw layer in the database (raw JSON files are kept for 1 day only).
 
-## Possible next steps
+## Run with Docker
 
-Retries and alerting, one task per stop (dynamic task mapping), a Postgres-backed Airflow setup (for example with Docker), a raw layer in the database, and data quality reporting.
+Requires Docker Desktop.
+
+1. Create your settings file and add your LTA DataMall key:
+   ```bash
+   cp .env.docker.example .env.docker
+   ```
+2. Start the database. The `bus_arrival` table is created automatically
+   from `schema.sql` the first time:
+   ```bash
+   docker compose up -d db
+   ```
+3. Run the pipeline once:
+   ```bash
+   docker compose run --rm etl
+   ```
+4. Check the rows:
+   ```bash
+   docker compose exec db psql -U postgres -d sg_etl -c "SELECT count(*) FROM bus_arrival;"
+   ```
+5. Stop everything (data is kept in a volume):
+   ```bash
+   docker compose down
+   ```
+
+Notes: the database is exposed on port 5433 on the host. Use `docker compose down -v`
+only if you want to delete the data and re-run `schema.sql`.
